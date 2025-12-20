@@ -134,9 +134,6 @@
 </head>
 
 <body>
-   
- 
-
 
   <div class="page-header">
     <img src="./image.png" alt="Rasmala Logo" class="client-logo" />
@@ -164,7 +161,7 @@
               Is the client aligned with Rasmala’s regulated investment banking and asset management mandate?
             </td>
             <td class="response">
-              <select name="q1">
+              <select name="q1" id="q1">
               <option value="">Select</option>
               <option value="1">Yes</option>
               <option value="0">No</option>
@@ -178,7 +175,7 @@
               Public Markets)?
             </td>
             <td class="response">
-              <select name="q2">
+              <select name="q2" id="q2">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -191,7 +188,7 @@
               Does Rasmala have the expertise, resources, and regulatory permissions to service this client?
             </td>
             <td class="response">
-              <select name="q3">
+              <select name="q3" id="q3">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -214,7 +211,7 @@
             <td class="question"> Is the client domiciled/operating in approved jurisdictions under Rasmala’s regulatory
               framework? </td>
             <td class="response" name="q4"> 
-              <select name="q4">
+              <select name="q4" id="q4">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -225,7 +222,7 @@
             <td class="question"> Is the client subject to any international sanctions, embargoes, or restricted country
               regulations? </td>
             <td class="response"> 
-              <select name="q5">
+              <select name="q5" id="q5">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -235,7 +232,7 @@
           <tr>
             <td class="question"> Does onboarding require regulator approvals (DFSA, CMA, SCA, etc.)? </td>
             <td class="response"> 
-              <select name="q6">
+              <select name="q6" id="q6">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -255,7 +252,7 @@
           <tr>
             <td class="question"> Has AML/CFT screening been completed for the client and beneficial owners? </td>
             <td class="response"> 
-            <select name="q7">
+            <select name="q7" id="q7">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -265,7 +262,7 @@
           <tr>
             <td class="question"> Are any shareholders, directors, or UBOs Politically Exposed Persons (PEPs)? </td>
             <td class="response"> 
-              <select name="q8">
+              <select name="q8" id="q8">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -275,7 +272,7 @@
           <tr>
             <td class="question"> Is the source of wealth and source of funds clearly identified and documented? </td>
             <td class="response"> 
-              <select name="q9">
+              <select name="q9" id="q9">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -295,7 +292,7 @@
           <tr>
             <td class="question"> Is the client and its management of good reputation and standing? </td>
             <td class="response"> 
-              <select name="q10">
+              <select name="q10" id="q10">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -305,7 +302,7 @@
           <tr>
             <td class="question"> Is there any adverse media, enforcement action, or regulatory concern? </td>
             <td class="response"> 
-              <select name="q11" >
+              <select name="q11" id="q11">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -325,7 +322,7 @@
           <tr>
             <td class="question"> Is the client’s risk appetite aligned with the proposed investment strategy? </td>
             <td class="response"> 
-              <select name="q12">
+              <select name="q12" id="q12">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -335,7 +332,7 @@
           <tr>
             <td class="question"> Has suitability and appropriateness assessment been completed? </td>
             <td class="response"> 
-              <select name="q13">
+              <select name="q13" id="q13">
                 <option value="">Select</option>
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -356,7 +353,7 @@
     </div>
   </form>
 
-<script>
+<!-- <script>
   const params = new URLSearchParams(window.location.search);
   const accountId = params.get("accountid");
 
@@ -365,16 +362,18 @@
   } else {
     console.warn("AccountId missing in URL");
   }
-</script>
+</script> -->
 
 
-  <script>
+  <!-- <script>
     document.getElementById("riskForm").addEventListener("submit", function (e) {
       e.preventDefault();
 
       const formData = new FormData(this);
       const data = {};
       formData.forEach((value, key) => data[key] = value);
+
+      console.log(data);
 
       fetch("https://c7d8f7c062d5e7aeb738f6c0fd8fca.04.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/f80a8618f7964561b9f738b1cdf1314f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9NmmblUSpEgijGZlFCK2k4QxRVY2a_OYBFwtf_Mp_1s", {
         method: "POST",
@@ -390,7 +389,62 @@
           }
         });
     });
-  </script>
+  </script> -->
+
+  <script>
+  const params = new URLSearchParams(window.location.search);
+  const accountId = params.get("accountid");
+
+  if (accountId) {
+    document.getElementById("accountid").value = accountId;
+  }
+
+  document.getElementById("riskForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const data = {
+      accountid: accountId,
+
+      q1: Number(document.getElementById("q1").value),
+      q2: Number(document.getElementById("q2").value),
+      q3: Number(document.getElementById("q3").value),
+
+      q4: Number(document.getElementById("q4").value),
+      q5: Number(document.getElementById("q5").value),
+      q6: Number(document.getElementById("q6").value),
+
+      q7: Number(document.getElementById("q7").value),
+      q8: Number(document.getElementById("q8").value),
+      q9: Number(document.getElementById("q9").value),
+
+      q10: Number(document.getElementById("q10").value),
+      q11: Number(document.getElementById("q11").value),
+
+      q12: Number(document.getElementById("q12").value),
+      q13: Number(document.getElementById("q13").value)
+    };
+
+    // Optional validation
+    if (!data.accountid) {
+      alert("Account ID missing");
+      return;
+    }
+
+    fetch("https://c7d8f7c062d5e7aeb738f6c0fd8fca.04.environment.api.powerplatform.com/powerautomate/automations/direct/workflows/c32017d0b4a44dc1bdf8a3f89f66a9b0/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=3rik1ipk7kPZqyn4VYGbSth20P6aw98sPGVVPnEs1i8", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    })
+      .then(res => {
+        if (res.ok) {
+          alert("Submitted successfully");
+        } else {
+          alert("Submission failed");
+        }
+      });
+  });
+</script>
+
 </body>
 
 </html>
