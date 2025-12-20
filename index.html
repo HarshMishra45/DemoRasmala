@@ -15,7 +15,6 @@
       color: #333;
     }
 
-    /* HEADER */
     .page-header {
       max-width: 1100px;
       margin: 0 auto 20px auto;
@@ -68,7 +67,7 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      /* margin-bottom: 10px; */
+
     }
 
     th,
@@ -106,8 +105,8 @@
       border-radius: 4px;
       border: 1px solid #d1d5db;
       font-family: inherit;
-      max-width: 100%;      
-      box-sizing: border-box; 
+      max-width: 100%;
+      box-sizing: border-box;
     }
 
     textarea {
@@ -120,228 +119,278 @@
       font-size: 13px;
       color: #6b7280;
     }
+
+     .submit-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 35px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    
   </style>
 </head>
 
 <body>
+   
+ 
 
 
   <div class="page-header">
     <img src="./image.png" alt="Rasmala Logo" class="client-logo" />
   </div>
 
-  <div class="container">
-    <h1>Client Risk Assessment Questionnaire</h1>
-    <div class="subtitle">
-      To be completed as part of KYC & Risk Assessment before onboarding
-    </div>
+  <form id="riskForm">
+    <input type="hidden" name="accountid" id="accountid">
+    <div class="container">
+      <h1>Client Risk Assessment Questionnaire</h1>
+      <div class="subtitle">
+        To be completed as part of KYC & Risk Assessment before onboarding
+      </div>
 
-   
-    <div class="section">
-      <div class="section-title">1. Strategic & Eligibility Fit</div>
-      <table>
-        <tr>
-          <th class="question">Question</th>
-          <th class="response">Response</th>
-          <th class="comments">Comments</th>
-        </tr>
-        <tr>
-          <td class="question">
-            Is the client aligned with Rasmala’s regulated investment banking and asset management mandate?
-          </td>
-          <td class="response">
-            <select>
-              <option value="" disabled selected hidden>Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select>
-          </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question">
-            Does the client’s investment objective align with Rasmala’s product offerings (PE, Real Assets, Credit,
-            Public Markets)?
-          </td>
-          <td class="response">
-            <select>
-              <option value="" disabled selected hidden>Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select>
-          </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question">
-            Does Rasmala have the expertise, resources, and regulatory permissions to service this client?
-          </td>
-          <td class="response">
-            <select>
-              <option value="" disabled selected hidden>Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select>
-          </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-      </table>
-    </div>
 
-    <div class="section">
-      <div class="section-title">2. Regulatory & Jurisdictional Risk</div>
-      <table>
-        <tr>
-          <th class="question">Question</th>
-          <th class="response">Response</th>
-          <th class="comments">Comments</th>
-        </tr>
-        <tr>
-          <td class="question"> Is the client domiciled/operating in approved jurisdictions under Rasmala’s regulatory
-            framework? </td>
-          <td class="response"> <select>
+      <div class="section">
+        <div class="section-title">1. Strategic & Eligibility Fit</div>
+        <table>
+          <tr>
+            <th class="question">Question</th>
+            <th class="response">Response</th>
+            <th class="comments">Comments</th>
+          </tr>
+          <tr>
+            <td class="question">
+              Is the client aligned with Rasmala’s regulated investment banking and asset management mandate?
+            </td>
+            <td class="response">
+              <select name="q1">
               <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question"> Is the client subject to any international sanctions, embargoes, or restricted country
-            regulations? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question"> Does onboarding require regulator approvals (DFSA, CMA, SCA, etc.)? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-      </table>
-    </div>
-    <div class="section">
-      <div class="section-title">3. AML / CFT Compliance</div>
-      <table>
-        <tr>
-          <th class="question">Question</th>
-          <th class="response">Response</th>
-          <th class="comments">Comments</th>
-        </tr>
-        <tr>
-          <td class="question"> Has AML/CFT screening been completed for the client and beneficial owners? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question"> Are any shareholders, directors, or UBOs Politically Exposed Persons (PEPs)? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question"> Is the source of wealth and source of funds clearly identified and documented? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-      </table>
-    </div>
-    <div class="section">
-      <div class="section-title">4. Integrity & Reputation</div>
-      <table>
-        <tr>
-          <th class="question">Question</th>
-          <th class="response">Response</th>
-          <th class="comments">Comments</th>
-        </tr>
-        <tr>
-          <td class="question"> Is the client and its management of good reputation and standing? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question"> Is there any adverse media, enforcement action, or regulatory concern? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-      </table>
-    </div>
-    <div class="section">
-      <div class="section-title">5. Investment Suitability</div>
-      <table>
-        <tr>
-          <th class="question">Question</th>
-          <th class="response">Response</th>
-          <th class="comments">Comments</th>
-        </tr>
-        <tr>
-          <td class="question"> Is the client’s risk appetite aligned with the proposed investment strategy? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-        <tr>
-          <td class="question"> Has suitability and appropriateness assessment been completed? </td>
-          <td class="response"> <select>
-              <option value="">Select</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>N/A</option>
-            </select> </td>
-          <td class="comments"><textarea></textarea></td>
-        </tr>
-      </table>
-    </div>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+              </select>
+            </td>
+            <td class="comments"><textarea name="q1_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question">
+              Does the client’s investment objective align with Rasmala’s product offerings (PE, Real Assets, Credit,
+              Public Markets)?
+            </td>
+            <td class="response">
+              <select name="q2">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </td>
+            <td class="comments"><textarea name="q2_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question">
+              Does Rasmala have the expertise, resources, and regulatory permissions to service this client?
+            </td>
+            <td class="response">
+              <select name="q3">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </td>
+            <td class="comments"><textarea name="q3_comment"></textarea></td>
+          </tr>
+        </table>
+      </div>
 
-    <!-- OTHER SECTIONS REMAIN SAME (UNCHANGED) -->
+      <div class="section">
+        <div class="section-title">2. Regulatory & Jurisdictional Risk</div>
+        <table>
+          <tr>
+            <th class="question">Question</th>
+            <th class="response">Response</th>
+            <th class="comments">Comments</th>
+          </tr>
+          <tr>
+            <td class="question"> Is the client domiciled/operating in approved jurisdictions under Rasmala’s regulatory
+              framework? </td>
+            <td class="response" name="q4"> 
+              <select name="q4">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q4_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question"> Is the client subject to any international sanctions, embargoes, or restricted country
+              regulations? </td>
+            <td class="response"> 
+              <select name="q5">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q5_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question"> Does onboarding require regulator approvals (DFSA, CMA, SCA, etc.)? </td>
+            <td class="response"> 
+              <select name="q6">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q6_comment"></textarea></td>
+          </tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-title">3. AML / CFT Compliance</div>
+        <table>
+          <tr>
+            <th class="question">Question</th>
+            <th class="response">Response</th>
+            <th class="comments">Comments</th>
+          </tr>
+          <tr>
+            <td class="question"> Has AML/CFT screening been completed for the client and beneficial owners? </td>
+            <td class="response"> 
+            <select name="q7">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q7_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question"> Are any shareholders, directors, or UBOs Politically Exposed Persons (PEPs)? </td>
+            <td class="response"> 
+              <select name="q8">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            <td class="comments"><textarea name="q8_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question"> Is the source of wealth and source of funds clearly identified and documented? </td>
+            <td class="response"> 
+              <select name="q9">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q9_comment"></textarea></td>
+          </tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-title">4. Integrity & Reputation</div>
+        <table>
+          <tr>
+            <th class="question">Question</th>
+            <th class="response">Response</th>
+            <th class="comments">Comments</th>
+          </tr>
+          <tr>
+            <td class="question"> Is the client and its management of good reputation and standing? </td>
+            <td class="response"> 
+              <select name="q10">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q10_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question"> Is there any adverse media, enforcement action, or regulatory concern? </td>
+            <td class="response"> 
+              <select name="q11" >
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q11_comment"></textarea></td>
+          </tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-title">5. Investment Suitability</div>
+        <table>
+          <tr>
+            <th class="question">Question</th>
+            <th class="response">Response</th>
+            <th class="comments">Comments</th>
+          </tr>
+          <tr>
+            <td class="question"> Is the client’s risk appetite aligned with the proposed investment strategy? </td>
+            <td class="response"> 
+              <select name="q12">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q12_comment"></textarea></td>
+          </tr>
+          <tr>
+            <td class="question"> Has suitability and appropriateness assessment been completed? </td>
+            <td class="response"> 
+              <select name="q13">
+                <option value="">Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select> </td>
+            <td class="comments"><textarea name="q13_comment"></textarea></td>
+          </tr>
+        </table>
+      </div>
 
-    <div class="footer-note">
-      This questionnaire forms part of Rasmala’s internal KYC, AML, and risk governance framework.
-      Responses are subject to independent verification and approval.
+      <div style="text-align:center; margin-top:30px;">
+        <button type="submit" class="submit-btn">Submit</button>
+      </div>
+
+      <div class="footer-note">
+        Note: This questionnaire is part of Rasmala's comprehensive client onboarding and risk assessment process.
+        Additional due diligence may be required based on responses provided.
+      </div>
     </div>
-  </div>
+  </form>
 
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const accountId = params.get("accountid");
+
+  if (accountId) {
+    document.getElementById("accountid").value = accountId;
+  } else {
+    console.warn("AccountId missing in URL");
+  }
+</script>
+
+
+  <script>
+    document.getElementById("riskForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const data = {};
+      formData.forEach((value, key) => data[key] = value);
+
+      fetch("https://c7d8f7c062d5e7aeb738f6c0fd8fca.04.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/c32017d0b4a44dc1bdf8a3f89f66a9b0/triggers/manual/paths/invoke?api-version=1", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(res => {
+          if (res.ok) {
+            alert("Submitted successfully");
+            this.reset();
+          } else {
+            alert("Submission failed");
+          }
+        });
+    });
+  </script>
 </body>
 
 </html>
