@@ -129,6 +129,81 @@
       font-size: 15px;
       cursor: pointer;
     }
+
+    /* Success Overlay */
+.success-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
+
+.success-overlay.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Success Box */
+.success-box {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 10px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: scaleIn 0.35s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.checkmark {
+  font-size: 50px;
+  color: #16a34a;
+  margin-bottom: 15px;
+}
+
+.success-box h2 {
+  margin: 10px 0;
+  color: #111827;
+}
+
+.success-box p {
+  font-size: 14px;
+  color: #4b5563;
+  margin-bottom: 25px;
+}
+
+.success-box button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.success-box button:hover {
+  background: #1d4ed8;
+}
     
   </style>
 </head>
@@ -353,44 +428,6 @@
     </div>
   </form>
 
-<!-- <script>
-  const params = new URLSearchParams(window.location.search);
-  const accountId = params.get("accountid");
-
-  if (accountId) {
-    document.getElementById("accountid").value = accountId;
-  } else {
-    console.warn("AccountId missing in URL");
-  }
-</script> -->
-
-
-  <!-- <script>
-    document.getElementById("riskForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const formData = new FormData(this);
-      const data = {};
-      formData.forEach((value, key) => data[key] = value);
-
-      console.log(data);
-
-      fetch("https://c7d8f7c062d5e7aeb738f6c0fd8fca.04.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/f80a8618f7964561b9f738b1cdf1314f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9NmmblUSpEgijGZlFCK2k4QxRVY2a_OYBFwtf_Mp_1s", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      })
-        .then(res => {
-          if (res.ok) {
-            alert("Submitted successfully");
-            this.reset();
-          } else {
-            alert("Submission failed");
-          }
-        });
-    });
-  </script> -->
-
   <script>
   const params = new URLSearchParams(window.location.search);
   const accountId = params.get("accountid");
@@ -437,13 +474,23 @@
     })
       .then(res => {
         if (res.ok) {
-          alert("Submitted successfully");
+          document.getElementById("successOverlay").classList.add("show");
+          document.querySelector(".submit-btn").disabled = true;
         } else {
           alert("Submission failed");
         }
       });
   });
 </script>
+
+<div id="successOverlay" class="success-overlay">
+  <div class="success-box">
+    <div class="checkmark">✔</div>
+    <h2>Thank You!</h2>
+    <p>Your response has been submitted successfully.</p>
+    <button onclick="closeSuccess()">Close</button>
+  </div>
+</div>
 
 </body>
 
